@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each fixed positive integer $d$ and nonnegative integer $k$, determine the leading term of the minimum degree-spread number",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ d k : ℕ, 0 < d →\n    Filter.Tendsto",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite, simple and undirected. A graph is $d$-degenerate if every nonempty subgraph has a vertex of degree at most $d$ within that subgraph.",
+      "id": "finite-graph-and-degeneracy",
+      "lean_fragment": "noncomputable def mdDegreeIn {n : ℕ} (G : SimpleGraph (Fin n))\n    (vertices : Finset (Fin n)) (v : Fin n) : ℕ := by\n  classical\n  exact (vertices.filter (fun w => G.Adj v w)).card\n\ndef mdDegenerate {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) : Prop :=\n  ∀ vertices : Finset (Fin n), vertices.Nonempty →\n    ∃ v ∈ vertices, mdDegreeIn G vertices v ≤ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a graph is maximal $d$-degenerate if adding any missing edge on the same vertex set destroys $d$-degeneracy.",
+      "id": "edge-maximality",
+      "lean_fragment": "def mdMaximalDegenerate {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) : Prop :=\n  mdDegenerate G d ∧\n    ∀ H : SimpleGraph (Fin n), G ≤ H → mdDegenerate H d → H = G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $G=(V,E)$, the number $\\mathrm{sp}(G,k)$ is the largest size of a nonempty set of vertices whose degrees in $G$ differ pairwise by at most $k$. Equivalently, it is the most vertices with degrees in a single window $[a,a+k]$ for a nonnegative integer $a$.",
+      "id": "degree-spread-window",
+      "lean_fragment": "noncomputable def mdSpread {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : ℕ := by\n  classical\n  exact (Finset.range n).sup fun a =>\n    (Finset.univ.filter (fun v =>\n      a ≤ mdDegreeIn G Finset.univ v ∧ mdDegreeIn G Finset.univ v ≤ a + k)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathrm{MD}(n,d,k)=\\min\\{\\mathrm{sp}(G,k):G\\text{ is a maximal }d\\text{-degenerate graph on }n\\text{ vertices}\\}.\n$$",
+      "id": "minimum-over-maximal-graphs",
+      "lean_fragment": "noncomputable def mdMinimumSpread (n d k : ℕ) : ℕ :=\n  sInf {s : ℕ | ∃ G : SimpleGraph (Fin n), mdMaximalDegenerate G d ∧ mdSpread G k = s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{n\\to\\infty}\\frac{\\mathrm{MD}(n,d,k)}{n}\n=\\frac{2(th-d)}{ht(t+1)},\n\\qquad h=k+1,\\quad\nt=\\max\\left\\{1,\\left\\lceil\\frac{2d}{h}\\right\\rceil\\right\\}.\n$$",
+      "id": "leading-coefficient",
+      "lean_fragment": "noncomputable def mdLeadingCoefficient (d k : ℕ) : ℝ :=\n  let h := k + 1\n  let t := max 1 ((2 * d + k) / h)\n  2 * ((t : ℝ) * (h : ℝ) - (d : ℝ)) / ((h : ℝ) * (t : ℝ) * ((t : ℝ) + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order $n$ tends to infinity through the integers with $n\\ge d+1$.",
+      "id": "normalized-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d k : ℕ, 0 < d →\n    Filter.Tendsto (fun n : ℕ => (mdMinimumSpread n d k : ℝ) / (n : ℝ))\n      Filter.atTop (nhds (mdLeadingCoefficient d k))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b296698ba3128cb512ed0c0a0b020506bd8dd59",
+  "reading": {
+    "en": {
+      "contribution": "The proposition specifies the limit of the minimum degree spread divided by the graph order. Its coefficient uses the window width and an index obtained by rounding twice the degeneracy divided by that width upward, with the index at least one.",
+      "credit": "Yair Caro, Riste Škrekovski and Christina Zarb posed Problem 53 in the first version of their exposition. Yair Caro and Christina Zarb established the closed coefficient in Theorem 17 of their subsequent paper, using Lemma 3 for the maximizing index.",
+      "motivation": "The question asks what fraction of vertices a degree window can always capture in a maximal graph of prescribed degeneracy. Computing the best such fraction gives a sharp comparison between graph orders at fixed parameters.",
+      "statement": "For each fixed positive integer $d$ and nonnegative integer $k$, determine the leading term of the minimum degree-spread number\n$$\n\\mathrm{MD}(n,d,k)=\\min\\{\\mathrm{sp}(G,k):G\\text{ is a maximal }d\\text{-degenerate graph on }n\\text{ vertices}\\}.\n$$\nProve the closed form for the leading coefficient established by Caro and Zarb.\n\n$$\n\\lim_{n\\to\\infty}\\frac{\\mathrm{MD}(n,d,k)}{n}\n=\\frac{2(th-d)}{ht(t+1)},\n\\qquad h=k+1,\\quad\nt=\\max\\left\\{1,\\left\\lceil\\frac{2d}{h}\\right\\rceil\\right\\}.\n$$",
+      "title": "Caro, Škrekovski and Zarb’s Problem 53 on degree-spread asymptotics in maximal degenerate graphs"
+    },
+    "zh": {
+      "contribution": "命题给出最小度数跨度数除以顶点数所得比值的极限。闭式系数依赖于区间宽度和一个整数指标，指标取两倍退化参数除以区间宽度后向上取整的结果，且至少为一。",
+      "credit": "Yair Caro、Riste Škrekovski 与 Christina Zarb 在综述第一版第五节提出第 53 题。Yair Caro 与 Christina Zarb 在后续论文的定理 17 中证明闭式系数，并用引理 3 确定最大化指标。",
+      "motivation": "原题考察给定退化参数的极大图中，单个度数区间总能覆盖多少比例的顶点。求出最优比例就能在参数固定时比较不同阶图的最小度数跨度。",
+      "statement": "对每个固定的正整数 $d$ 和非负整数 $k$，求最小度数跨度数\n$$\n\\mathrm{MD}(n,d,k)=\\min\\{\\mathrm{sp}(G,k):G\\text{ 是有 }n\\text{ 个顶点的极大 }d\\text{-退化图}\\}\n$$\n的渐近主项。证明 Caro 与 Zarb 给出的下列闭式系数。\n\n$$\n\\lim_{n\\to\\infty}\\frac{\\mathrm{MD}(n,d,k)}{n}\n=\\frac{2(th-d)}{ht(t+1)},\n\\qquad h=k+1,\\quad\nt=\\max\\left\\{1,\\left\\lceil\\frac{2d}{h}\\right\\rceil\\right\\}.\n$$",
+      "title": "Caro、Škrekovski 与 Zarb 第 53 题的极大退化图度数跨度渐近主项"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034902-E500-MaximalDegenerateGraphDegreeSpreadAsymptotics",
+  "review_scope": {
+    "boundary_cases": "The spread parameter may vanish, which recovers repetition. The degeneracy parameter may be one, which gives trees. The finitely many orders below the stated lower bound do not affect convergence at infinity.",
+    "correspondence": {
+      "conclusion": "The real ratio of the minimum spread to graph order converges to the explicit coefficient given in Theorem 17 of the subsequent paper by Caro and Zarb.",
+      "correspondence": "Induced degrees capture the subgraph bound, edge inclusion captures maximality, and the interval maximum captures bounded pairwise degree differences. The natural quotient for the index is precisely the upward rounding of the paper’s ratio.",
+      "definitions": "The target uses finite labeled simple graphs, counts degrees by neighbor filters, expresses degeneracy on nonempty induced vertex sets and takes the maximum count over inclusive degree windows.",
+      "hypotheses": "The degeneracy parameter is a positive integer and the spread parameter is a nonnegative integer. They remain fixed as the natural graph order grows through the tail above the degeneracy parameter.",
+      "reviewer": "site-review-eB-a05c-lQ1YWwS9iZMnSTBiPyow5oTPXf2eJixOzGY",
+      "scope": "The registered proposition gives the leading term for the entire maximal degenerate class with all fixed admissible parameter pairs. Theorem 17 also treats exact finite orders and the two papers separately discuss other graph classes.",
+      "source_statement": "Caro, Škrekovski and Zarb ask for the asymptotic of the minimum degree-spread number over maximal graphs of prescribed degeneracy in Problem 53 of their 2026 exposition."
+    },
+    "dependencies": "The frozen target uses definitions over Mathlib simple graphs, finite sets, natural numbers and filters on the reals. The written correspondence refers to Problem 53, Equation One, and the follow-up’s Lemmas 3 and 5 and Theorem 17.",
+    "domains": "Finite simple undirected graphs are represented on the finite type of the given order. The degeneracy, spread and order parameters are natural numbers, and the normalized value and limit are real numbers.",
+    "nonvacuity": "At every admissible order an initial clique of the prescribed degeneracy size followed by vertices with exactly the prescribed number of earlier neighbors gives an eligible graph. Each graph of positive order has a nonempty admissible degree window.",
+    "preparer": "site-publication-1b296698ba3128cb512ed0c0a0b020506bd8dd59",
+    "reviewer": "site-review-eB-a05c-lQ1YWwS9iZMnSTBiPyow5oTPXf2eJixOzGY",
+    "source_sha256": "6bc396d9fc73392ea1dd17a70b39173aa66871fa69a13945ad5a2ed8dd6f44e1",
+    "target_digest": "106345e684d7f0b96d72947309fdb754f6f229a4984842314c7b1dd0a8fa0733"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Caro",
+      "Riste Škrekovski",
+      "Christina Zarb"
+    ],
+    "locator": "Section Five, Problem 53 of Spreads of degrees in maximal planar graphs – an exposition.",
+    "path": "README.md",
+    "prior_credit": "Yair Caro and Christina Zarb answered Problem 53 in Theorem 17 of their subsequent paper. Their closed form gives the leading coefficient for every fixed positive degeneracy parameter and nonnegative spread parameter.",
+    "revision": "1b296698ba3128cb512ed0c0a0b020506bd8dd59",
+    "sha256": "6bc396d9fc73392ea1dd17a70b39173aa66871fa69a13945ad5a2ed8dd6f44e1"
+  },
+  "source_digest": "6bc396d9fc73392ea1dd17a70b39173aa66871fa69a13945ad5a2ed8dd6f44e1",
+  "sources": {
+    "README.md": {
+      "sha256": "6bc396d9fc73392ea1dd17a70b39173aa66871fa69a13945ad5a2ed8dd6f44e1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def mdDegreeIn {n : ℕ} (G : SimpleGraph (Fin n))\n    (vertices : Finset (Fin n)) (v : Fin n) : ℕ := by\n  classical\n  exact (vertices.filter (fun w => G.Adj v w)).card\n\ndef mdDegenerate {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) : Prop :=\n  ∀ vertices : Finset (Fin n), vertices.Nonempty →\n    ∃ v ∈ vertices, mdDegreeIn G vertices v ≤ d\n\ndef mdMaximalDegenerate {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) : Prop :=\n  mdDegenerate G d ∧\n    ∀ H : SimpleGraph (Fin n), G ≤ H → mdDegenerate H d → H = G\n\nnoncomputable def mdSpread {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : ℕ := by\n  classical\n  exact (Finset.range n).sup fun a =>\n    (Finset.univ.filter (fun v =>\n      a ≤ mdDegreeIn G Finset.univ v ∧ mdDegreeIn G Finset.univ v ≤ a + k)).card\n\nnoncomputable def mdMinimumSpread (n d k : ℕ) : ℕ :=\n  sInf {s : ℕ | ∃ G : SimpleGraph (Fin n), mdMaximalDegenerate G d ∧ mdSpread G k = s}\n\nnoncomputable def mdLeadingCoefficient (d k : ℕ) : ℝ :=\n  let h := k + 1\n  let t := max 1 ((2 * d + k) / h)\n  2 * ((t : ℝ) * (h : ℝ) - (d : ℝ)) / ((h : ℝ) * (t : ℝ) * ((t : ℝ) + 1))\n\ndef wishpool_target_prop : Prop :=\n  ∀ d k : ℕ, 0 < d →\n    Filter.Tendsto (fun n : ℕ => (mdMinimumSpread n d k : ℝ) / (n : ℝ))\n      Filter.atTop (nhds (mdLeadingCoefficient d k))\n",
+    "state": "preparing",
+    "target_digest": "106345e684d7f0b96d72947309fdb754f6f229a4984842314c7b1dd0a8fa0733"
+  },
+  "target_id": "proposition"
+}

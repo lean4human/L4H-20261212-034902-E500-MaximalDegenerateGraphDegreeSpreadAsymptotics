@@ -24,6 +24,30 @@
           "value": "该系数给出极大退化图中单个度数区间总能覆盖的顶点比例的渐近最优值。"
         }
       },
+      "review": {
+        "boundary_cases": "The spread parameter may vanish, which recovers repetition. The degeneracy parameter may be one, which gives trees. The finitely many orders below the stated lower bound do not affect convergence at infinity.",
+        "correspondence": {
+          "conclusion": "The real ratio of the minimum spread to graph order converges to the explicit coefficient given in Theorem 17 of the subsequent paper by Caro and Zarb.",
+          "correspondence": "Induced degrees capture the subgraph bound, edge inclusion captures maximality, and the interval maximum captures bounded pairwise degree differences. The natural quotient for the index is precisely the upward rounding of the paper’s ratio.",
+          "definitions": "The target uses finite labeled simple graphs, counts degrees by neighbor filters, expresses degeneracy on nonempty induced vertex sets and takes the maximum count over inclusive degree windows.",
+          "hypotheses": "The degeneracy parameter is a positive integer and the spread parameter is a nonnegative integer. They remain fixed as the natural graph order grows through the tail above the degeneracy parameter.",
+          "reviewer": "site-review-eB-a05c-lQ1YWwS9iZMnSTBiPyow5oTPXf2eJixOzGY",
+          "scope": "The registered proposition gives the leading term for the entire maximal degenerate class with all fixed admissible parameter pairs. Theorem 17 also treats exact finite orders and the two papers separately discuss other graph classes.",
+          "source_statement": "Caro, Škrekovski and Zarb ask for the asymptotic of the minimum degree-spread number over maximal graphs of prescribed degeneracy in Problem 53 of their 2026 exposition."
+        },
+        "dependencies": "The frozen target uses definitions over Mathlib simple graphs, finite sets, natural numbers and filters on the reals. The written correspondence refers to Problem 53, Equation One, and the follow-up’s Lemmas 3 and 5 and Theorem 17.",
+        "domains": "Finite simple undirected graphs are represented on the finite type of the given order. The degeneracy, spread and order parameters are natural numbers, and the normalized value and limit are real numbers.",
+        "evidence": {
+          "audit_sha256": "2a70c1127b08037bd6d3e16669e3280783230ca821334cb78aded8517e9a845d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f3976cd7f1fb21f60838987c819e4f12ec170272183828821b8ee13bddfe84b"
+        },
+        "nonvacuity": "At every admissible order an initial clique of the prescribed degeneracy size followed by vertices with exactly the prescribed number of earlier neighbors gives an eligible graph. Each graph of positive order has a nonempty admissible degree window.",
+        "preparer": "site-publication-1b296698ba3128cb512ed0c0a0b020506bd8dd59",
+        "reviewer": "site-review-eB-a05c-lQ1YWwS9iZMnSTBiPyow5oTPXf2eJixOzGY",
+        "source_sha256": "6bc396d9fc73392ea1dd17a70b39173aa66871fa69a13945ad5a2ed8dd6f44e1",
+        "target_digest": "106345e684d7f0b96d72947309fdb754f6f229a4984842314c7b1dd0a8fa0733"
+      },
       "source": {
         "authors": [
           "Yair Caro",
@@ -36,7 +60,7 @@
         "revision": "1b296698ba3128cb512ed0c0a0b020506bd8dd59",
         "sha256": "6bc396d9fc73392ea1dd17a70b39173aa66871fa69a13945ad5a2ed8dd6f44e1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "106345e684d7f0b96d72947309fdb754f6f229a4984842314c7b1dd0a8fa0733"
     }
   }

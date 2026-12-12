@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The repetition case with spread parameter zero and the tree case with degeneracy one are both included.",
+      "clause": "parameter-domain",
+      "conclusion": "The limit equality is asserted for every fixed pair of parameters in the stated domain.",
+      "definitions": "The positive parameter bounds degeneracy and the nonnegative parameter bounds differences of vertex degrees.",
+      "dependencies": "Lean uses natural-number quantification, strict order for positivity, and the at-top filter on natural orders.",
+      "hypotheses": "The condition of strict positivity applies to the degeneracy parameter. The spread parameter can be any natural number.",
+      "nonvacuity": "For every positive degeneracy value, all sufficiently large orders admit a maximal degenerate graph of that class.",
+      "quantifiers": "The two universal natural-number parameters are fixed before the limit over graph orders is taken.",
+      "scope_and_credit": "Problem 53 supplies the extremal task. Theorem 17 and the follow-up introduction specify the same parameter range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset has no vertex to exhibit, and singletons have internal degree zero by irreflexivity.",
+      "clause": "finite-graph-and-degeneracy",
+      "conclusion": "Induced subgraphs give the same degeneracy criterion because dropping edges can only decrease internal degrees.",
+      "definitions": "A simple graph on a finite vertex type has symmetric, irreflexive adjacency. Filtering the subset by adjacency counts internal degree.",
+      "dependencies": "SimpleGraph supplies adjacency and Finset.filter supplies the neighbor count inside the chosen vertex subset.",
+      "hypotheses": "The internal degree condition concerns each nonempty subgraph of a finite simple undirected graph.",
+      "nonvacuity": "Every graph of the specified order can be relabeled onto the finite vertex type. Relabeling preserves adjacency and all degrees.",
+      "quantifiers": "For every nonempty finite vertex subset, the target requires a vertex in that subset whose internal degree is bounded.",
+      "scope_and_credit": "The follow-up introduction states the usual nonempty-subgraph definition used for the graph class in Problem 53.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the graph is complete, every extension on the same vertex set already equals the graph.",
+      "clause": "edge-maximality",
+      "conclusion": "Any strict degenerate extension would give a degenerate one-edge extension by downward closure under edge deletion.",
+      "definitions": "The graph order on SimpleGraph is inclusion of edge relations. Maximality also requires the graph itself to be degenerate.",
+      "dependencies": "The equivalence uses the monotonicity of induced degree counts under edge inclusion and equality of simple graphs with the same edges.",
+      "hypotheses": "The comparison graph contains all original edges and obeys the same degeneracy bound.",
+      "nonvacuity": "Start with a clique of size equal to the degeneracy parameter and give every subsequent vertex exactly that many earlier neighbors.",
+      "quantifiers": "The maximality clause ranges over every supergraph on the same finite vertex set.",
+      "scope_and_credit": "The paragraph before Problem 53 defines this edge-maximal class. Lemma 5 in the follow-up gives its construction characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At spread zero the window contains a single degree. A start at least the order contributes zero because no degree reaches the order.",
+      "clause": "degree-spread-window",
+      "conclusion": "Taking all vertices in a window gives pairwise differences at most the spread parameter. A window starting at the least degree contains each eligible subset.",
+      "definitions": "Degrees come from the whole graph. The filter takes both endpoint inequalities inclusively, so each window has one more integer than the spread parameter.",
+      "dependencies": "Finiteness and irreflexivity bound degrees above by one less than the order. Finset.sup is the largest counted cardinality here.",
+      "hypotheses": "On a positive-order graph, the smallest degree in any eligible nonempty subset is a nonnegative window start inside the scanned range.",
+      "nonvacuity": "On a positive-order graph a window starting at the degree of any chosen vertex captures that vertex.",
+      "quantifiers": "The maximum ranges over starting degrees from zero through one less than the order and counts all vertices in each window.",
+      "scope_and_credit": "Equation One of each paper identifies the subset spread condition with precisely this maximum over consecutive degrees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first admitted order the complete graph on one more vertex than the degeneracy parameter is eligible.",
+      "clause": "minimum-over-maximal-graphs",
+      "conclusion": "The infimum of an inhabited subset of the natural numbers is an attained minimum and bounds every eligible spread from below.",
+      "definitions": "Each member of the set is the spread of an eligible graph, and every eligible graph contributes its spread.",
+      "dependencies": "The argument uses the well-ordering of the natural numbers, the finite labeling, and the standard construction characterization in Lemma 5.",
+      "hypotheses": "The order is eventually at least one more than the positive degeneracy parameter, where the graph class is inhabited.",
+      "nonvacuity": "The clique construction followed by vertices with exactly the prescribed number of earlier neighbors supplies a graph at each admitted order.",
+      "quantifiers": "For fixed order and parameters, the infimum ranges over natural numbers witnessed by a maximal degenerate graph on that vertex set.",
+      "scope_and_credit": "The minimization is the expression in Problem 53. The follow-up studies the same minimum throughout Sections One and Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a zero spread parameter the width is one and the index is twice the degeneracy. For widths at least twice the degeneracy the index is one.",
+      "clause": "leading-coefficient",
+      "conclusion": "Real casts precede subtraction and division in the coefficient, with the same numerator and the three denominator factors as in Theorem 17.",
+      "definitions": "The natural quotient of twice the degeneracy plus the spread parameter by the window width implements the stated ceiling.",
+      "dependencies": "For a positive integer divisor, adding that divisor minus one before taking natural division implements upward rounding.",
+      "hypotheses": "The width is one plus a natural number and the index is at least one. Both factors are strictly positive.",
+      "nonvacuity": "The positive width and positive index give a nonzero real denominator. The formula assigns a real value for every admissible pair.",
+      "quantifiers": "Each pair of parameters fixes both the width and the index independently of the varying graph order.",
+      "scope_and_credit": "The exact coefficient, width and index come from Caro and Zarb, Section One and Theorem 17, using the maximizing index in Lemma 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finitely many natural orders below the stated lower bound, including zero, have no effect on this limit.",
+      "clause": "normalized-limit",
+      "conclusion": "Tendsto into the neighborhood filter at the explicit coefficient proves the asymptotic leading term, including its value.",
+      "definitions": "The sequence is the real quotient of the minimum spread by the graph order and the limit is taken in the real topology.",
+      "dependencies": "At-top convergence is insensitive to changing a finite prefix. The Lean target uses this filter and the usual real neighborhood filter.",
+      "hypotheses": "All natural orders on the at-top tail eventually meet the paper’s lower bound on order and have positive denominators.",
+      "nonvacuity": "Graphs exist at every order on the tail by the construction characterization, and that tail is cofinal among the natural orders.",
+      "quantifiers": "For each fixed positive degeneracy parameter and nonnegative spread parameter, the order tends to infinity along all natural orders.",
+      "scope_and_credit": "Theorem 17 gives this limit for the full range asked in Problem 53. Its finite-order formulas give additional results.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f3976cd7f1fb21f60838987c819e4f12ec170272183828821b8ee13bddfe84b",
+  "repository": "lean4human/L4H-20261212-034902-E500-MaximalDegenerateGraphDegreeSpreadAsymptotics",
+  "reviewer_operation": "site-review-eB-a05c-lQ1YWwS9iZMnSTBiPyow5oTPXf2eJixOzGY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 53 asks for the asymptotic of the minimum degree-spread number over maximal degenerate graphs. Its preceding paragraph defines the graph class and the introduction specifies the degree-spread number and its window formulation. The initial section of the Caro and Zarb follow-up fixes the positive degeneracy and nonnegative spread parameters, and Theorem 17 supplies the limit for those same parameters. The frozen proposition proves the limit with that explicit value. Its quantifiers cover all parameter pairs, the natural at-top limit covers the stated tail of graph orders, and the minimum and window maximum use the same graph class and degree conditions. This verifies the leading asymptotic asked for in Problem 53.",
+  "source_digest": "6bc396d9fc73392ea1dd17a70b39173aa66871fa69a13945ad5a2ed8dd6f44e1",
+  "target_id": "proposition"
+}
