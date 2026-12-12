@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-034902-E500-MaximalDegenerateGraphDegreeSpreadAsymptotics",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed positive integer $d$ and nonnegative integer $k$, determine the leading term of the minimum degree-spread number\n$$\n\\mathrm{MD}(n,d,k)=\\min\\{\\mathrm{sp}(G,k):G\\text{ is a maximal }d\\text{-degenerate graph on }n\\text{ vertices}\\}.\n$$\nProve the closed form for the leading coefficient established by Caro and Zarb.\n\n$$\n\\lim_{n\\to\\infty}\\frac{\\mathrm{MD}(n,d,k)}{n}\n=\\frac{2(th-d)}{ht(t+1)},\n\\qquad h=k+1,\\quad\nt=\\max\\left\\{1,\\left\\lceil\\frac{2d}{h}\\right\\rceil\\right\\}.\n$$",
+          "title": "Caro, Škrekovski and Zarb’s Problem 53 on degree-spread asymptotics in maximal degenerate graphs",
+          "value": "The coefficient gives the asymptotically sharp fraction of vertices that can always be captured in a single degree window in a maximal degenerate graph."
+        },
+        "zh": {
+          "statement": "对每个固定的正整数 $d$ 和非负整数 $k$，求最小度数跨度数\n$$\n\\mathrm{MD}(n,d,k)=\\min\\{\\mathrm{sp}(G,k):G\\text{ 是有 }n\\text{ 个顶点的极大 }d\\text{-退化图}\\}\n$$\n的渐近主项。证明 Caro 与 Zarb 给出的下列闭式系数。\n\n$$\n\\lim_{n\\to\\infty}\\frac{\\mathrm{MD}(n,d,k)}{n}\n=\\frac{2(th-d)}{ht(t+1)},\n\\qquad h=k+1,\\quad\nt=\\max\\left\\{1,\\left\\lceil\\frac{2d}{h}\\right\\rceil\\right\\}.\n$$",
+          "title": "Caro、Škrekovski 与 Zarb 第 53 题的极大退化图度数跨度渐近主项",
+          "value": "该系数给出极大退化图中单个度数区间总能覆盖的顶点比例的渐近最优值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yair Caro",
+          "Riste Škrekovski",
+          "Christina Zarb"
+        ],
+        "locator": "Section Five, Problem 53 of Spreads of degrees in maximal planar graphs – an exposition.",
+        "path": "README.md",
+        "prior_credit": "Yair Caro and Christina Zarb answered Problem 53 in Theorem 17 of their subsequent paper. Their closed form gives the leading coefficient for every fixed positive degeneracy parameter and nonnegative spread parameter.",
+        "revision": "1b296698ba3128cb512ed0c0a0b020506bd8dd59",
+        "sha256": "6bc396d9fc73392ea1dd17a70b39173aa66871fa69a13945ad5a2ed8dd6f44e1"
+      },
+      "state": "preparing",
+      "target_digest": "106345e684d7f0b96d72947309fdb754f6f229a4984842314c7b1dd0a8fa0733"
+    }
+  }
 }
